@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Hello - Secured Page</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 {
+            color: #28a745;
+            margin-bottom: 20px;
+        }
+        .welcome-message {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .username {
+            color: #007bff;
+            font-weight: bold;
+        }
+        .info-box {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 5px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .info-box p {
+            color: #155724;
+            margin: 0;
+        }
+        form {
+            display: inline-block;
+        }
+        input[type="submit"] {
+            padding: 12px 30px;
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        input[type="submit"]:hover {
+            background-color: #c82333;
+        }
+        .back-link {
+            margin-top: 20px;
+        }
+        .back-link a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>&#10004; Authentication Successful!</h1>
+
+        <div class="welcome-message">
+            Hello, <span class="username" th:text="${#httpServletRequest.remoteUser}">User</span>!
+        </div>
+
+        <div class="info-box">
+            <p>
+                This is a <strong>secured page</strong> protected by Spring Security.
+                <br/>
+                Only authenticated users can access this content.
+            </p>
+        </div>
+
+        <p>Welcome to the Spring Security demo using Spring Boot!</p>
+
+        <!-- Logout form -->
+        <form th:action="@{/logout}" method="post">
+            <input type="submit" value="Logout"/>
+        </form>
+
+        <div class="back-link">
+            <a th:href="@{/home}">&larr; Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

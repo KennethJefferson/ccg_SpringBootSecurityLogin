@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>EduCBA Homepage</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        p {
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+        a {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        a:hover {
+            background-color: #0056b3;
+        }
+        .security-note {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #e7f3ff;
+            border-left: 4px solid #007bff;
+            text-align: left;
+        }
+        .security-note h3 {
+            margin: 0 0 10px 0;
+            color: #0056b3;
+        }
+        .security-note p {
+            margin: 0;
+            font-size: 14px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to Spring Security Demo</h1>
+        <p>This is the public home page. Click below to access the secured area.</p>
+
+        <a th:href="@{/hello}">Click Here to Say Hello</a>
+
+        <div class="security-note">
+            <h3>Security Information</h3>
+            <p>
+                The "Hello" page is protected by Spring Security.
+                You will be redirected to a login page if you're not authenticated.
+                <br/><br/>
+                <strong>Default Credentials:</strong><br/>
+                Username: <code>user</code><br/>
+                Password: <code>pass</code>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
